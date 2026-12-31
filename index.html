@@ -7,80 +7,183 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     :root, [data-theme="dark"] {
-      --bg: #0b1120; --surface: #111827; --card: #1e293b; --line: #334155;
-      --ink: #f8fafc; --muted: #94a3b8; --accent: #06b6d4; --accent-ink: #042f2e;
-      --ok: #10b981; --warn: #f59e0b; --danger: #ef4444;
+      --bg: #070b14;
+      --surface: #0f172a;
+      --card: #162033;
+      --line: #24344d;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #06b6d4;
+      --accent-ink: #042f2e;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
     }
     [data-theme="industrial"] {
-      --bg: #0f172a; --surface: #172554; --card: #1e3a8a; --line: #3b82f6;
-      --ink: #ffffff; --muted: #bfdbfe; --accent: #f97316; --accent-ink: #ffffff;
-      --ok: #22c55e; --warn: #facc15; --danger: #ef4444;
+      --bg: #0b1120;
+      --surface: #111c33;
+      --card: #192948;
+      --line: #2c4a7c;
+      --ink: #ffffff;
+      --muted: #bfdbfe;
+      --accent: #f97316;
+      --accent-ink: #ffffff;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 14px; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
 
-    #loginScreen, #changePassScreen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .login-card { width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
-    .login-brand { text-align: center; margin-bottom: 18px; }
-    .login-brand h1 { margin: 8px 0 4px; font-size: 22px; }
+    /* BELÉPŐ */
+    #loginScreen, #changePassScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: radial-gradient(circle at top, rgba(6,182,212,0.12), transparent 55%), var(--bg);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .login-brand { text-align: center; margin-bottom: 20px; }
+    .login-icon {
+      width: 58px; height: 58px; margin: 0 auto 10px;
+      border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      font-size: 30px; background: rgba(6,182,212,0.15); border: 1px solid rgba(6,182,212,0.35);
+    }
+    .login-brand h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: 0.2px; }
     .login-brand p { margin: 0; color: var(--muted); font-size: 13px; }
 
-    .role-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
-    @media (max-width: 768px) {
-      .desktop-only { display: none !important; }
-      .role-switch { grid-template-columns: 1fr; }
+    .role-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .role-btn {
+      width: 100%; text-align: left; padding: 13px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--card); color: var(--ink);
+      cursor: pointer; display: flex; align-items: center; gap: 12px; transition: 0.15s;
     }
-    .role-btn { padding: 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 700; cursor: pointer; }
-    .role-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .role-btn .r-ico { font-size: 20px; }
+    .role-btn b { display: block; font-size: 14px; }
+    .role-btn small { color: var(--muted); font-size: 12px; }
+    .role-btn.active { border-color: var(--accent); background: rgba(6,182,212,0.14); }
+    [data-theme="industrial"] .role-btn.active { background: rgba(249,115,22,0.18); }
 
-    label { display: block; font-size: 13px; font-weight: 700; margin: 12px 0 5px; color: var(--muted); }
-    input, select, textarea { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 15px; font-family: inherit; }
+    label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; margin: 12px 0 5px; color: var(--muted); }
+    input, select, textarea {
+      width: 100%; padding: 12px 13px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      font-size: 15px; font-family: inherit;
+    }
     textarea { min-height: 82px; resize: vertical; }
 
-    .btn { border: 0; border-radius: 10px; padding: 11px 14px; font-weight: 700; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-    .btn-block { width: 100%; }
+    .btn {
+      border: 0; border-radius: 10px; padding: 11px 14px; font-weight: 700; font-size: 14px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-block { width: 100%; min-height: 48px; }
     .btn-accent { background: var(--accent); color: var(--accent-ink); }
     .btn-ok { background: var(--ok); color: #052e16; }
     .btn-warn { background: var(--warn); color: #451a03; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
 
-    header { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-    header h2 { margin: 0; font-size: 18px; }
-    .hdr-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    /* FŐ ALKALMAZÁS – TELJES KÉPERNYŐS ASZTALI */
+    #mainApp { display: none; min-height: 100vh; flex-direction: column; }
 
-    #alertBanner { display: none; background: rgba(245, 158, 11, 0.18); border: 1px solid var(--warn); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .topbar {
+      height: 62px; background: var(--surface); border-bottom: 1px solid var(--line);
+      padding: 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      position: sticky; top: 0; z-index: 1000;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h2 { margin: 0; font-size: 17px; }
+    .brand small { color: var(--muted); font-size: 12px; display: block; }
+    .nav-tabs { display: flex; gap: 6px; }
+    .nav-tabs .btn { padding: 8px 14px; font-size: 13px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+
+    #alertBanner {
+      display: none; background: rgba(245, 158, 11, 0.16);
+      border-bottom: 1px solid var(--warn); padding: 10px 18px;
+      align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
     #alertBanner.show { display: flex; }
 
-    .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-    .tabs .btn { flex: 1; min-width: 120px; }
-    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    /* DASHBOARD / TÉRKÉP TELJES KÉPERNYŐ */
+    .dashboard {
+      flex: 1; display: grid;
+      grid-template-columns: 185px 1fr 410px;
+      height: calc(100vh - 62px);
+      overflow: hidden;
+    }
+    .stats-col {
+      background: var(--surface); border-right: 1px solid var(--line);
+      padding: 14px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto;
+    }
+    .stat-box {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+    }
+    .stat-box small { color: var(--muted); font-size: 11px; text-transform: uppercase; font-weight: 700; display: block; }
+    .stat-box b { font-size: 26px; display: block; margin-top: 2px; }
+    .stat-box.warn { border-color: var(--warn); }
+    .stat-box.ok { border-color: var(--ok); }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: 1.5fr 1fr auto; gap: 10px; align-items: end; }
-    @media (max-width: 680px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .map-col { position: relative; height: 100%; width: 100%; }
+    #map { height: 100%; width: 100%; }
+    .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%); }
 
-    .toggle-box { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 14px; }
-    .toggle-box input { width: 22px; height: 22px; accent-color: var(--warn); }
+    .list-col {
+      background: var(--surface); border-left: 1px solid var(--line);
+      display: flex; flex-direction: column; height: 100%; overflow: hidden;
+    }
+    .list-head { padding: 12px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+    .list-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+    .cards { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
 
-    .previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; margin-top: 10px; }
-    .thumb { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
-    .thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .thumb button { position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; border: 0; background: rgba(0,0,0,0.75); color: #fff; cursor: pointer; }
-
-    .split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; }
-    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
-    #map { height: 420px; width: 100%; border-radius: 12px; border: 1px solid var(--line); }
-    .cards { display: flex; flex-direction: column; gap: 10px; max-height: 520px; overflow-y: auto; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; cursor: pointer; }
-    .card.followup { border-color: var(--warn); }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; cursor: pointer;
+    }
+    .card.followup { border-color: var(--warn); background: rgba(245,158,11,0.08); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
     .badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
     .badge-ok { background: rgba(16,185,129,0.2); color: #6ee7b7; }
     .badge-warn { background: rgba(245,158,11,0.25); color: #fcd34d; }
-    .card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chip { font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); cursor: pointer; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .chip {
+      font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 8px;
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line); cursor: pointer;
+    }
+
+    /* ŰRLAP ÉS FELHASZNÁLÓK KÖZÉPRE */
+    .page-panel { max-width: 760px; width: 100%; margin: 20px auto; padding: 0 14px 80px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1.5fr 1fr auto; gap: 10px; align-items: end; }
+
+    .toggle-box {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 14px;
+    }
+    .toggle-box input { width: 22px; height: 22px; accent-color: var(--warn); }
+
+    .previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; margin-top: 10px; }
+    .thumb { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb button { position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: rgba(0,0,0,0.75); color: #fff; cursor: pointer; }
 
     .table-wrap { overflow-x: auto; margin-top: 14px; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -90,6 +193,39 @@
 
     .status-msg { margin-top: 10px; padding: 10px; border-radius: 10px; font-weight: 700; text-align: center; display: none; }
     .status-msg.show { display: block; background: var(--card); border: 1px solid var(--line); }
+
+    /* MOBIL ALSÓ NAVIGÁCIÓ */
+    .mobile-nav { display: none; }
+    @media (max-width: 960px) {
+      .desktop-only { display: none !important; }
+      .nav-tabs { display: none; }
+      .topbar { padding: 0 12px; height: 56px; }
+      .dashboard {
+        grid-template-columns: 1fr;
+        height: auto;
+        overflow: visible;
+        padding-bottom: 74px;
+      }
+      .stats-col {
+        flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 10px;
+      }
+      .stat-box { min-width: 112px; padding: 9px 10px; }
+      .stat-box b { font-size: 20px; }
+      .map-col { height: 42vh; min-height: 280px; }
+      .list-col { border-left: 0; height: auto; }
+      .cards { overflow-y: visible; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .mobile-nav {
+        position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
+        background: var(--surface); border-top: 1px solid var(--line);
+        display: grid; grid-template-columns: 1fr 1fr; z-index: 1200;
+      }
+      .mobile-nav button {
+        border: 0; background: transparent; color: var(--muted); font-weight: 700; font-size: 13px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      }
+      .mobile-nav button.active { color: var(--accent); }
+    }
   </style>
 </head>
 <body>
@@ -98,13 +234,19 @@
   <div id="loginScreen">
     <div class="login-card">
       <div class="login-brand">
-        <div style="font-size:36px;">📡</div>
+        <div class="login-icon">📡</div>
         <h1>HFC D2 Munkák</h1>
-        <p>Fejér megye • Terepi adatbázis</p>
+        <p>Telekom terepi adatbázis • Fejér megye</p>
       </div>
-      <div class="role-switch">
-        <button type="button" class="role-btn active" id="roleUserBtn" onclick="selectRole('user')">🔧 Terepi felhasználó</button>
-        <button type="button" class="role-btn desktop-only" id="roleAdminBtn" onclick="selectRole('admin')">🖥️ Admin diszpécser</button>
+      <div class="role-stack">
+        <button type="button" class="role-btn active" id="roleUserBtn" onclick="selectRole('user')">
+          <span class="r-ico">🔧</span>
+          <span><b>Terepi felhasználó</b><small>Munkalapok, GPS rögzítés, fotózás</small></span>
+        </button>
+        <button type="button" class="role-btn desktop-only" id="roleAdminBtn" onclick="selectRole('admin')">
+          <span class="r-ico">🖥️</span>
+          <span><b>Admin diszpécser</b><small>Teljes képernyős térkép, statisztika</small></span>
+        </button>
       </div>
       <label for="loginName">Név</label>
       <input type="text" id="loginName" list="namesDatalist" placeholder="Válaszd ki vagy írd be a neved...">
@@ -113,7 +255,7 @@
       <label for="loginPass">Jelszó / Belépőkód</label>
       <input type="password" id="loginPass" placeholder="Min. 8 karakteres kód..." onkeydown="if(event.key==='Enter') doLogin()">
 
-      <button type="button" class="btn btn-accent btn-block" style="margin-top:16px;" onclick="doLogin()">Belépés</button>
+      <button type="button" class="btn btn-accent btn-block" style="margin-top:16px;" onclick="doLogin()">BEJELENTKEZÉS</button>
       <div id="loginMsg" class="status-msg"></div>
     </div>
   </div>
@@ -122,11 +264,11 @@
   <div id="changePassScreen" style="display:none;">
     <div class="login-card">
       <div class="login-brand">
-        <div style="font-size:34px;">🔐</div>
+        <div class="login-icon">🔐</div>
         <h1>Első belépés</h1>
-        <p>Kérjük, válassz egy saját jelszót (minimum 8 karakter).</p>
+        <p>Kérjük, válassz egy saját jelszót (min. 8 karakter).</p>
       </div>
-      <label for="newPass1">Új jelszó (min. 8 karakter)</label>
+      <label for="newPass1">Új jelszó</label>
       <input type="password" id="newPass1" placeholder="Új jelszó...">
       <label for="newPass2">Új jelszó megerősítése</label>
       <input type="password" id="newPass2" placeholder="Írd be újra...">
@@ -136,15 +278,25 @@
   </div>
 
   <!-- FŐ ALKALMAZÁS -->
-  <div id="mainApp" class="wrap" style="display:none;">
-    <header>
-      <div>
-        <h2>📡 HFC D2 Munkák – <span id="roleBadge">Terepi</span></h2>
-        <small style="color:var(--muted);" id="whoLabel"></small>
+  <div id="mainApp">
+    <header class="topbar">
+      <div class="brand">
+        <span style="font-size:24px;">📡</span>
+        <div>
+          <h2>HFC D2 Munkák</h2>
+          <small><span id="roleBadge">Terepi</span> • <span id="whoLabel"></span></small>
+        </div>
       </div>
-      <div class="hdr-actions">
-        <button type="button" class="btn btn-ghost" onclick="toggleTheme()">🎨 Téma</button>
-        <button type="button" class="btn btn-ghost desktop-only admin-only" id="soundBtn" onclick="toggleSound()">🔔 Hang: BE</button>
+
+      <div class="nav-tabs">
+        <button type="button" class="btn btn-accent" id="tabMap" onclick="switchView('map')">🗺️ Térkép & Munkák</button>
+        <button type="button" class="btn btn-ghost" id="tabForm" onclick="switchView('form')">➕ Új bejelentés</button>
+        <button type="button" class="btn btn-ghost desktop-only admin-only" id="tabUsers" onclick="switchView('users')">👥 Felhasználók</button>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn btn-ghost" onclick="toggleTheme()">🎨</button>
+        <button type="button" class="btn btn-ghost desktop-only admin-only" id="soundBtn" onclick="toggleSound()">🔔 BE</button>
         <button type="button" class="btn btn-ghost" onclick="logout()">Kilépés</button>
       </div>
     </header>
@@ -154,105 +306,130 @@
       <button type="button" class="btn btn-warn" onclick="filterOnlyFollowup()">Megtekintés</button>
     </div>
 
-    <div class="tabs">
-      <button type="button" class="btn btn-accent" id="tabForm" onclick="switchView('form')">➕ Új bejelentés</button>
-      <button type="button" class="btn btn-ghost" id="tabMap" onclick="switchView('map')">🗺️ Térkép & Munkák</button>
-      <button type="button" class="btn btn-ghost desktop-only admin-only" id="tabUsers" onclick="switchView('users')">👥 Felhasználók</button>
-    </div>
+    <!-- TÉRKÉP & DISZPÉCSER (TELJES KÉPERNYŐ) -->
+    <section id="mapView" class="dashboard">
+      <aside class="stats-col">
+        <div class="stat-box warn">
+          <small>További munka</small>
+          <b id="statFollowup">0</b>
+        </div>
+        <div class="stat-box ok">
+          <small>Lezárt / Kész</small>
+          <b id="statDone">0</b>
+        </div>
+        <div class="stat-box">
+          <small>Összes NODE</small>
+          <b id="statTotal">0</b>
+        </div>
+        <div class="stat-box desktop-only">
+          <small>Mai munkák</small>
+          <b id="statToday">0</b>
+        </div>
+      </aside>
 
-    <!-- ŰRLAP -->
-    <section id="formView" class="panel">
-      <div class="grid-2">
-        <div><label for="node">NODE (Kötelező)</label><input type="text" id="node" placeholder="Pl. SZnD17A"></div>
-        <div><label for="datum">Dátum</label><input type="date" id="datum"></div>
-      </div>
-      <div class="grid-2">
-        <div><label for="nev1">1. Kolléga</label><select id="nev1"></select></div>
-        <div><label for="nev2">2. Kolléga (opcionális)</label><select id="nev2"></select></div>
-      </div>
-      <label>Helyszín & Automatikus cím</label>
-      <button type="button" class="btn btn-ok btn-block" onclick="getLocation()">📍 GPS helyzet + cím rögzítése</button>
-      <div id="gpsInfo" style="font-size:13px; color:var(--muted); margin-top:6px;">Nincs rögzítve.</div>
-
-      <label>Fényképek (max. 6 db)</label>
-      <input type="file" id="camIn" accept="image/*" capture="environment" style="display:none" onchange="addFiles(this)">
-      <input type="file" id="galIn" accept="image/*" multiple style="display:none" onchange="addFiles(this)">
-      <div class="grid-2">
-        <button type="button" class="btn btn-ghost" onclick="document.getElementById('camIn').click()">📷 Fotózás</button>
-        <button type="button" class="btn btn-ghost" onclick="document.getElementById('galIn').click()">🖼️ Galéria</button>
-      </div>
-      <div id="previews" class="previews"></div>
-
-      <label for="megjegyzes">Leírás / Megjegyzés</label>
-      <textarea id="megjegyzes" maxlength="500" placeholder="Elvégzett munka leírása..."></textarea>
-
-      <div class="toggle-box">
-        <span style="font-weight:700; color:var(--warn);">⚠️ További munkálatok szükségesek?</span>
-        <input type="checkbox" id="needFollowup" onchange="document.getElementById('followupBox').style.display = this.checked ? 'block' : 'none'">
-      </div>
-      <div id="followupBox" style="display:none;">
-        <label for="tovabbiMunka">Mit kellene még csinálni? (Admin értesítést kap)</label>
-        <textarea id="tovabbiMunka" placeholder="Pl. E.ON oszlopcsere után újrakábelezés szükséges..."></textarea>
-      </div>
-
-      <button type="button" class="btn btn-accent btn-block" style="margin-top:16px;" id="submitBtn" onclick="sendData()">🚀 Adatok beküldése</button>
-      <div id="statusMsg" class="status-msg"></div>
-    </section>
-
-    <!-- TÉRKÉP & KERESŐ -->
-    <section id="mapView" class="panel" style="display:none;">
-      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-        <input type="text" id="searchInput" style="flex:1; min-width:180px;" placeholder="Keresés NODE, név, cím, leírás..." oninput="renderData()">
-        <button type="button" class="btn btn-ghost" onclick="loadData()">🔄 Frissítés</button>
-        <button type="button" class="btn btn-ghost desktop-only admin-only" onclick="copySelectedEmail()">📧 Kijelöltek e-mailbe</button>
-        <button type="button" class="btn btn-ghost desktop-only admin-only" onclick="exportCsv()">📊 Excel (CSV)</button>
-      </div>
-      <div class="split">
+      <div class="map-col">
         <div id="map"></div>
+      </div>
+
+      <div class="list-col">
+        <div class="list-head">
+          <input type="text" id="searchInput" placeholder="Keresés NODE, név, cím, leírás..." oninput="renderData()">
+          <div class="list-tools">
+            <button type="button" class="btn btn-ghost" style="flex:1;" onclick="loadData()">🔄 Frissítés</button>
+            <button type="button" class="btn btn-ghost" onclick="filterOnlyFollowup()" id="filterBtn">⚠️ Nyitott</button>
+            <button type="button" class="btn btn-ghost desktop-only admin-only" onclick="copySelectedEmail()">📧 E-mail</button>
+            <button type="button" class="btn btn-ghost desktop-only admin-only" onclick="exportCsv()">📊 CSV</button>
+          </div>
+        </div>
         <div id="cards" class="cards"></div>
       </div>
     </section>
 
-    <!-- ADMIN: FELHASZNÁLÓK FÜL -->
-    <section id="usersView" class="panel" style="display:none;">
-      <h3 style="margin-top:0;">👥 Felhasználók kezelése</h3>
-      <div class="grid-3">
-        <div>
-          <label for="newUserName">Új felhasználó neve</label>
-          <input type="text" id="newUserName" placeholder="Pl. Kovács János">
+    <!-- ÚJ BEJELENTÉS ŰRLAP -->
+    <section id="formView" class="page-panel" style="display:none;">
+      <div class="panel">
+        <h3 style="margin-top:0;">➕ Új terepi adatbeküldés</h3>
+        <div class="grid-2">
+          <div><label for="node">NODE azonosító (Kötelező)</label><input type="text" id="node" placeholder="Pl. SZnD17A"></div>
+          <div><label for="datum">Dátum</label><input type="date" id="datum"></div>
         </div>
-        <div>
-          <label for="newUserPass">Kód (min. 8 karakter)</label>
-          <input type="text" id="newUserPass" placeholder="Pl. Abcd1234">
+        <div class="grid-2">
+          <div><label for="nev1">1. Kolléga</label><select id="nev1"></select></div>
+          <div><label for="nev2">2. Kolléga (opcionális)</label><select id="nev2"></select></div>
         </div>
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="btn btn-ghost" onclick="fillRandomCode()">🎲 Kód</button>
-          <button type="button" class="btn btn-accent" onclick="adminAddUser()">➕ Felvétel</button>
-        </div>
-      </div>
+        <label>Helyszín & Automatikus cím</label>
+        <button type="button" class="btn btn-ok btn-block" onclick="getLocation()">📍 GPS helyzet + cím rögzítése</button>
+        <div id="gpsInfo" style="font-size:13px; color:var(--muted); margin-top:6px;">Nincs rögzítve.</div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Név</th>
-              <th>Jelenlegi kód / jelszó</th>
-              <th>Állapot</th>
-              <th>Módosítva</th>
-              <th>Műveletek</th>
-            </tr>
-          </thead>
-          <tbody id="usersTableBody">
-            <tr><td colspan="5">Betöltés...</td></tr>
-          </tbody>
-        </table>
+        <label>Fényképek (max. 6 db)</label>
+        <input type="file" id="camIn" accept="image/*" capture="environment" style="display:none" onchange="addFiles(this)">
+        <input type="file" id="galIn" accept="image/*" multiple style="display:none" onchange="addFiles(this)">
+        <div class="grid-2">
+          <button type="button" class="btn btn-ghost btn-block" onclick="document.getElementById('camIn').click()">📷 Fotózás</button>
+          <button type="button" class="btn btn-ghost btn-block" onclick="document.getElementById('galIn').click()">🖼️ Galéria</button>
+        </div>
+        <div id="previews" class="previews"></div>
+
+        <label for="megjegyzes">Leírás / Megjegyzés</label>
+        <textarea id="megjegyzes" maxlength="500" placeholder="Elvégzett munka leírása..."></textarea>
+
+        <div class="toggle-box">
+          <span style="font-weight:700; color:var(--warn);">⚠️ További munkálatok szükségesek?</span>
+          <input type="checkbox" id="needFollowup" onchange="document.getElementById('followupBox').style.display = this.checked ? 'block' : 'none'">
+        </div>
+        <div id="followupBox" style="display:none;">
+          <label for="tovabbiMunka">Mit kellene még csinálni? (Admin értesítést kap)</label>
+          <textarea id="tovabbiMunka" placeholder="Pl. E.ON oszlopcsere után újrakábelezés szükséges..."></textarea>
+        </div>
+
+        <button type="button" class="btn btn-accent btn-block" style="margin-top:18px;" id="submitBtn" onclick="sendData()">🚀 ADATOK BEKÜLDÉSE</button>
+        <div id="statusMsg" class="status-msg"></div>
       </div>
     </section>
+
+    <!-- ADMIN: FELHASZNÁLÓK -->
+    <section id="usersView" class="page-panel" style="display:none; max-width:960px;">
+      <div class="panel">
+        <h3 style="margin-top:0;">👥 Felhasználók kezelése</h3>
+        <div class="grid-3">
+          <div>
+            <label for="newUserName">Új felhasználó neve</label>
+            <input type="text" id="newUserName" placeholder="Pl. Kovács János">
+          </div>
+          <div>
+            <label for="newUserPass">Kód (min. 8 karakter)</label>
+            <input type="text" id="newUserPass" placeholder="Pl. Abcd1234">
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-ghost" onclick="fillRandomCode()">🎲 Kód</button>
+            <button type="button" class="btn btn-accent" onclick="adminAddUser()">➕ Felvétel</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Név</th><th>Jelenlegi kód</th><th>Állapot</th><th>Módosítva</th><th>Műveletek</th></tr>
+            </thead>
+            <tbody id="usersTableBody"><tr><td colspan="5">Betöltés...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOBIL ALSÓ NAVIGÁCIÓS SÁV -->
+    <nav class="mobile-nav">
+      <button type="button" id="mTabForm" class="active" onclick="switchView('form')">
+        <span style="font-size:20px;">➕</span><span>Bejelentés</span>
+      </button>
+      <button type="button" id="mTabMap" onclick="switchView('map')">
+        <span style="font-size:20px;">🗺️</span><span>Térkép</span>
+      </button>
+    </nav>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbwCIbHtOmIsuX2wgwaDwlSemClZWy8PhpP-rNx5OVWmICFidyrHP0MinucR1MXupNe2kw/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbxrZCD1cZ2w9IGRAwMEIb36iATMABmfPG2V6jnG7uQjpZAL-yIJlPWOZsndIb4TKOf6kA/exec";
 
     let currentRole = 'user', sessionRole = null, sessionName = '';
     let soundOn = true, knownAlerts = 0, pollTimer = null;
@@ -280,6 +457,7 @@
       document.getElementById('roleUserBtn').classList.toggle('active', role === 'user');
       document.getElementById('roleAdminBtn').classList.toggle('active', role === 'admin');
       document.getElementById('loginName').value = role === 'admin' ? 'Czakó Zoltán' : '';
+      document.documentElement.setAttribute('data-theme', role === 'admin' ? 'dark' : 'industrial');
     }
 
     function toggleTheme() {
@@ -288,14 +466,13 @@
     }
     function toggleSound() {
       soundOn = !soundOn;
-      document.getElementById('soundBtn').innerText = soundOn ? '🔔 Hang: BE' : '🔕 Hang: KI';
+      document.getElementById('soundBtn').innerText = soundOn ? '🔔 BE' : '🔕 KI';
     }
     function beepAlert() {
       if (!soundOn) return;
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
         osc.frequency.setValueAtTime(880, ctx.currentTime);
         gain.gain.setValueAtTime(0.15, ctx.currentTime);
         osc.connect(gain); gain.connect(ctx.destination);
@@ -317,29 +494,23 @@
       const password = document.getElementById('loginPass').value;
       const msg = document.getElementById('loginMsg');
       if (!name || !password) { msg.className = 'status-msg show'; msg.innerText = 'Add meg a neved és a jelszót!'; return; }
-
       try {
         const r = await apiPost({ action: 'login', role: currentRole, name, password });
         if (!r.ok) { msg.className = 'status-msg show'; msg.innerText = r.error || 'Hibás név vagy jelszó!'; return; }
-        sessionRole = r.role;
-        sessionName = r.name;
-
+        sessionRole = r.role; sessionName = r.name;
         if (sessionRole === 'user' && r.mustChange) {
           document.getElementById('loginScreen').style.display = 'none';
           document.getElementById('changePassScreen').style.display = 'flex';
           return;
         }
         enterApp();
-      } catch (e) {
-        msg.className = 'status-msg show'; msg.innerText = 'Szerver hiba: ' + e.message;
-      }
+      } catch (e) { msg.className = 'status-msg show'; msg.innerText = 'Szerver hiba: ' + e.message; }
     }
 
     async function saveFirstPassword() {
-      const p1 = document.getElementById('newPass1').value;
-      const p2 = document.getElementById('newPass2').value;
+      const p1 = document.getElementById('newPass1').value, p2 = document.getElementById('newPass2').value;
       const msg = document.getElementById('changePassMsg');
-      if (p1.length < 8) { msg.className = 'status-msg show'; msg.innerText = 'A jelszónak minimum 8 karakteresnek kell lennie!'; return; }
+      if (p1.length < 8) { msg.className = 'status-msg show'; msg.innerText = 'Minimum 8 karakter szükséges!'; return; }
       if (p1 !== p2) { msg.className = 'status-msg show'; msg.innerText = 'A két jelszó nem egyezik!'; return; }
       const r = await apiPost({ action: 'changePassword', name: sessionName, newPassword: p1 });
       if (!r.ok) { msg.className = 'status-msg show'; msg.innerText = r.error; return; }
@@ -349,13 +520,15 @@
 
     function enterApp() {
       document.getElementById('loginScreen').style.display = 'none';
-      document.getElementById('mainApp').style.display = 'block';
+      document.getElementById('mainApp').style.display = 'flex';
       document.getElementById('roleBadge').innerText = sessionRole === 'admin' ? 'Admin Diszpécser' : 'Terepi';
       document.getElementById('whoLabel').innerText = sessionName;
       if (sessionRole === 'user') document.getElementById('nev1').value = sessionName;
-      document.querySelectorAll('.admin-only').forEach(el => {
-        el.style.display = sessionRole === 'admin' ? '' : 'none';
-      });
+      document.querySelectorAll('.admin-only').forEach(el => { el.style.display = sessionRole === 'admin' ? '' : 'none'; });
+
+      // Admin -> teljes képernyős térkép, Terepi/Mobil -> űrlap
+      const startView = (sessionRole === 'admin' && window.innerWidth > 960) ? 'map' : 'form';
+      switchView(startView);
       loadData();
       if (sessionRole === 'admin') {
         pollTimer = setInterval(loadData, 25000);
@@ -366,31 +539,32 @@
     function logout() { clearInterval(pollTimer); location.reload(); }
 
     function switchView(v) {
+      document.getElementById('mapView').style.display = v === 'map' ? 'grid' : 'none';
       document.getElementById('formView').style.display = v === 'form' ? 'block' : 'none';
-      document.getElementById('mapView').style.display = v === 'map' ? 'block' : 'none';
       document.getElementById('usersView').style.display = v === 'users' ? 'block' : 'none';
-      document.getElementById('tabForm').className = v === 'form' ? 'btn btn-accent' : 'btn btn-ghost';
+
       document.getElementById('tabMap').className = v === 'map' ? 'btn btn-accent' : 'btn btn-ghost';
+      document.getElementById('tabForm').className = v === 'form' ? 'btn btn-accent' : 'btn btn-ghost';
       document.getElementById('tabUsers').className = v === 'users' ? 'btn btn-accent' : 'btn btn-ghost';
+      document.getElementById('mTabMap').classList.toggle('active', v === 'map');
+      document.getElementById('mTabForm').classList.toggle('active', v === 'form');
+
       if (v === 'map') {
         if (!map) {
-          map = L.map('map').setView([47.1860, 18.4221], 9);
-          // JAVÍTOTT TÉRKÉPRÉTEG (CartoDB - nincs 403 Access blocked hiba)
-          L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-            maxZoom: 19,
-            attribution: '&copy; OpenStreetMap &copy; CARTO'
+          map = L.map('map').setView([47.1860, 18.4221], 10);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19, attribution: '&copy; OpenStreetMap'
           }).addTo(map);
           markersLayer = L.layerGroup().addTo(map);
-        } else setTimeout(() => map.invalidateSize(), 100);
-        renderData();
+        }
+        setTimeout(() => { map.invalidateSize(); renderData(); }, 120);
       }
       if (v === 'users') loadUsers();
     }
 
     function genCode8() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
-      let out = '';
-      for (let i = 0; i < 8; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      let out = ''; for (let i = 0; i < 8; i++) out += chars[Math.floor(Math.random() * chars.length)];
       return out;
     }
     function fillRandomCode() { document.getElementById('newUserPass').value = genCode8(); }
@@ -399,12 +573,11 @@
       const r = await apiPost({ action: 'listUsers' });
       if (!r.ok) return;
       fillNameDropdowns(r.users.map(u => u.name));
-      const tb = document.getElementById('usersTableBody');
-      tb.innerHTML = r.users.map(u => `
+      document.getElementById('usersTableBody').innerHTML = r.users.map(u => `
         <tr>
           <td><b>${esc(u.name)}</b></td>
           <td><span class="code-pill">${esc(u.password)}</span></td>
-          <td>${u.mustChange === 'IGEN' ? '<span class="badge badge-warn">Váltásra vár</span>' : '<span class="badge badge-ok">Megváltoztatta</span>'}</td>
+          <td>${u.mustChange === 'IGEN' ? '<span class="badge badge-warn">Váltásra vár</span>' : '<span class="badge badge-ok">Aktív</span>'}</td>
           <td style="font-size:12px;color:var(--muted);">${esc(u.updated)}</td>
           <td>
             <button type="button" class="chip" onclick="resetCode('${escAttr(u.name)}')">🎲 Új kód</button>
@@ -417,23 +590,21 @@
     async function adminAddUser() {
       const name = document.getElementById('newUserName').value.trim();
       let pass = document.getElementById('newUserPass').value.trim();
-      if (!name) { alert('Add meg a nevet!'); return; }
+      if (!name) return alert('Add meg a nevet!');
       if (!pass) { pass = genCode8(); document.getElementById('newUserPass').value = pass; }
-      if (pass.length < 8) { alert('A kód minimum 8 karakter legyen!'); return; }
+      if (pass.length < 8) return alert('Minimum 8 karakter legyen!');
       const r = await apiPost({ action: 'addUser', name, password: pass });
-      if (!r.ok) { alert(r.error); return; }
+      if (!r.ok) return alert(r.error);
       document.getElementById('newUserName').value = '';
       document.getElementById('newUserPass').value = '';
       loadUsers();
     }
-
     async function resetCode(name) {
       const newCode = genCode8();
       if (!confirm(`${name} új belépőkódja: ${newCode}\nMentsem?`)) return;
       await apiPost({ action: 'resetUserPassword', name, password: newCode });
       loadUsers();
     }
-
     async function removeUser(name) {
       if (!confirm(`Biztosan törlöd: ${name}?`)) return;
       await apiPost({ action: 'deleteUser', name });
@@ -489,7 +660,7 @@
     async function sendData() {
       const node = document.getElementById('node').value.trim(), nev1 = document.getElementById('nev1').value;
       const msg = document.getElementById('statusMsg');
-      if (!node || !nev1) { alert('A NODE és az 1. kolléga kötelező!'); return; }
+      if (!node || !nev1) return alert('A NODE és az 1. kolléga kötelező!');
       const btn = document.getElementById('submitBtn'); btn.disabled = true; msg.className = 'status-msg show';
       try {
         const urls = [];
@@ -524,6 +695,15 @@
         const r = await fetch(`${API_URL}?action=get`);
         allData = await r.json();
         const alerts = allData.filter(i => (i.statusz || '').includes('További'));
+        const done = allData.length - alerts.length;
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const today = allData.filter(i => (i.datum || '').startsWith(todayStr)).length;
+
+        document.getElementById('statFollowup').innerText = alerts.length;
+        document.getElementById('statDone').innerText = done;
+        document.getElementById('statTotal').innerText = allData.length;
+        document.getElementById('statToday').innerText = today;
+
         const banner = document.getElementById('alertBanner');
         if (sessionRole === 'admin' && alerts.length > 0) {
           banner.classList.add('show');
@@ -535,7 +715,11 @@
       } catch (e) {}
     }
 
-    function filterOnlyFollowup() { onlyFollowup = !onlyFollowup; switchView('map'); renderData(); }
+    function filterOnlyFollowup() {
+      onlyFollowup = !onlyFollowup;
+      document.getElementById('filterBtn').className = onlyFollowup ? 'btn btn-warn' : 'btn btn-ghost';
+      switchView('map');
+    }
 
     function renderData() {
       if (markersLayer) markersLayer.clearLayers();
@@ -550,7 +734,14 @@
         const isFollow = (item.statusz || '').includes('További');
         const coords = extractCoords(item.helyszin); let marker = null;
         if (coords && markersLayer) {
-          marker = L.marker([coords.lat, coords.lon]).addTo(markersLayer);
+          // Külön színű jelölők: narancs/piros = További munka, zöld = Kész
+          marker = L.circleMarker([coords.lat, coords.lon], {
+            radius: isFollow ? 10 : 8,
+            color: '#ffffff',
+            weight: 2,
+            fillColor: isFollow ? '#f59e0b' : '#10b981',
+            fillOpacity: 0.95
+          }).addTo(markersLayer);
           marker.bindPopup(`<b>${esc(item.node)}</b><br>${esc(item.statusz)}<br>${esc(item.nev1)} ${esc(item.nev2)}<br>${esc(item.tovabbiMunka || item.megjegyzes)}`);
           bounds.push([coords.lat, coords.lon]);
         }
@@ -561,13 +752,13 @@
             <div>${sessionRole === 'admin' ? `<input type="checkbox" style="width:auto;margin-right:6px;" ${selectedIds.has(item.id) ? 'checked' : ''} onclick="event.stopPropagation(); toggleSel('${item.id}', this.checked)">` : ''}<b>${esc(item.node)}</b></div>
             <span class="badge ${isFollow ? 'badge-warn' : 'badge-ok'}">${isFollow ? '⚠️ További munka' : '✅ Kész'}</span>
           </div>
-          <div style="font-size:13px; color:var(--muted);">📅 ${esc(item.datum)} • 👷 ${esc(item.nev1)}${item.nev2 ? ' & ' + esc(item.nev2) : ''}</div>
+          <div style="font-size:12px; color:var(--muted);">📅 ${esc(item.datum)} • 👷 ${esc(item.nev1)}${item.nev2 ? ' & ' + esc(item.nev2) : ''}</div>
           ${item.cim ? `<div style="font-size:12px; margin-top:4px;">📍 ${esc(item.cim)}</div>` : ''}
           ${item.megjegyzes ? `<div style="font-size:13px; margin-top:5px;">${esc(item.megjegyzes)}</div>` : ''}
           ${item.tovabbiMunka ? `<div style="font-size:13px; color:var(--warn); margin-top:5px; font-weight:700;">⚠️ Teendő: ${esc(item.tovabbiMunka)}</div>` : ''}
           <div class="card-actions">
-            <button type="button" class="chip" onclick="event.stopPropagation(); copyOneEmail('${item.id}')">📋 Másolás e-mailbe</button>
-            <button type="button" class="chip" onclick="event.stopPropagation(); printPdf('${item.id}')">📄 Munkalap PDF</button>
+            <button type="button" class="chip" onclick="event.stopPropagation(); copyOneEmail('${item.id}')">📋 Másolás</button>
+            <button type="button" class="chip" onclick="event.stopPropagation(); printPdf('${item.id}')">📄 PDF</button>
             ${sessionRole === 'admin' ? `<button type="button" class="chip desktop-only" onclick="event.stopPropagation(); archivePdf('${item.id}')">☁️ Drive PDF</button>` : ''}
             ${sessionRole === 'admin' && isFollow ? `<button type="button" class="chip" onclick="event.stopPropagation(); markResolved('${item.id}')">✅ Lezárás</button>` : ''}
           </div>
@@ -575,7 +766,7 @@
         c.onclick = () => { if (coords && marker && map) { map.setView([coords.lat, coords.lon], 16); marker.openPopup(); } };
         box.appendChild(c);
       });
-      if (bounds.length && map) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 15 });
+      if (bounds.length && map) map.fitBounds(bounds, { padding: [36, 36], maxZoom: 14 });
     }
 
     function toggleSel(id, ch) { ch ? selectedIds.add(id) : selectedIds.delete(id); }
