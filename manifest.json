@@ -1,0 +1,10 @@
+{
+  "name": "HFC D2 Munkák – Fejér megye",
+  "short_name": "HFC D2",
+  "description": "Terepi adatbázis és admin diszpécser felület Fejér megyéhez.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#06b6d4",
+  "orientation": "portrait-primary"
+}
